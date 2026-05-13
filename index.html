@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعاونية بولعش - الزيوت والأعشاب الطبيعية</title>
+    <meta name="description" content="تعاونية بولعش تقدم أجود أنواع الزيوت والأعشاب الطبيعية المغربية الأصيلة. منتجات طبيعية 100% من قلب الطبيعة المغربية.">
+    <meta name="keywords" content="زيوت طبيعية, أعشاب طبيعية, تعاونية بولعش, منتجات مغربية, زيت أركان, زيت الزيتون, أعشاب طبية">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2E7D32",
+                        secondary: "#558B2F",
+                        accent: "#C8E6C9",
+                        light: "#F1F8E9",
+                        dark: "#1B5E20",
+                        gold: "#FFD700"
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif']
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .hero-pattern {
+            background-image: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.7)), url('https://picsum.photos/1600/900?random=1');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60%;
+            height: 3px;
+            background-color: #2E7D32;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-light font-cairo text-gray-800">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-4 space-x-reverse mb-4 md:mb-0">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-primary">تعاونية بولعش</h1>
+                        <p class="text-sm text-secondary">الزيوت والأعشاب الطبيعية</p>
+                    </div>
+                </div>
+                
+                <ul id="nav-list" class="flex flex-wrap justify-center gap-6 md:gap-8"></ul>
+                
+                <div class="flex items-center space-x-4 space-x-reverse mt-4 md:mt-0">
+                    <button id="cart-btn" class="relative p-2 rounded-full hover:bg-accent">
+                        <i class="fas fa-shopping-cart text-primary text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -left-1 bg-secondary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-accent">
+                        <i class="fas fa-bars text-primary text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 border-t pt-4">
+                <ul id="mobile-nav-list" class="flex flex-col gap-4"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">جودة الطبيعة المغربية في كل قطرة</h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">تعاونية بولعش تقدم لكم أجود أنواع الزيوت والأعشاب الطبيعية المستخلصة من أفضل المزارع المغربية</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="shop-btn" class="bg-white text-primary hover:bg-light px-8 py-3 rounded-full font-semibold text-lg transition duration-300 transform hover:scale-105">تسوق الآن</button>
+                <button id="about-btn" class="bg-transparent border-2 border-white hover:bg-white/20 px-8 py-3 rounded-full font-semibold text-lg transition duration-300">عن التعاونية</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-primary">منتجاتنا المميزة</h2>
+            <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-8"></div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-accent/30">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-primary">فئات المنتجات</h2>
+            <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8"></div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-primary">لماذا تختار تعاونية بولعش؟</h2>
+            <div id="benefits-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-primary">آراء عملائنا</h2>
+            <div id="testimonials-slider" class="mt-8"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://picsum.photos/600/400?random=10" alt="مزرعة تعاونية بولعش" class="rounded-2xl shadow-lg w-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-primary mb-6">عن تعاونية بولعش</h2>
+                    <p class="text-lg text-gray-700 mb-6">
+                        تعاونية بولعش هي تعاونية مغربية متخصصة في إنتاج وتوزيع الزيوت والأعشاب الطبيعية منذ عام 2005. نحن نعمل مباشرة مع المزارعين المحليين لضمان جودة المنتجات ونقائها.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        نؤمن بأن الطبيعة تمنحنا أفضل العلاجات، لذلك نحرص على تقديم منتجات طبيعية 100% خالية من المواد الكيميائية والإضافات الصناعية.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="text-center p-4 bg-accent rounded-xl">
+                            <i class="fas fa-seedling text-3xl text-primary mb-3"></i>
+                            <h4 class="font-bold text-dark">منتجات عضوية</h4>
+                            <p class="text-sm text-gray-700">شهادات جودة معتمدة</p>
+                        </div>
+                        <div class="text-center p-4 bg-accent rounded-xl">
+                            <i class="fas fa-truck text-3xl text-primary mb-3"></i>
+                            <h4 class="font-bold text-dark">توصيل سريع</h4>
+                            <p class="text-sm text-gray-700">لجميع أنحاء المغرب</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">تواصل معنا</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">معلومات الاتصال</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <i class="fas fa-map-marker-alt text-2xl text-accent"></i>
+                            <div>
+                                <h4 class="font-bold">العنوان</h4>
+                                <p>شارع التعاونيات، رقم 15، بولعش، المغرب</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <i class="fas fa-phone text-2xl text-accent"></i>
+                            <div>
+                                <h4 class="font-bold">الهاتف</h4>
+                                <p>+212 5XX XXX XXX</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <i class="fas fa-envelope text-2xl text-accent"></i>
+                            <div>
+                                <h4 class="font-bold">البريد الإلكتروني</h4>
+                                <p>info@boulaach-coop.ma</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-4">تابعنا على</h4>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition duration-300">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">أرسل رسالة</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <input type="text" placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-accent">
+                        <input type="email" placeholder="البريد الإلكتروني" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-accent">
+                        <input type="tel" placeholder="رقم الهاتف" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-accent">
+                        <textarea placeholder="رسالتك" rows="4" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-accent"></textarea>
+                        <button type="submit" class="w-full bg-accent text-primary hover:bg-white px-6 py-3 rounded-lg font-bold transition duration-300">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 space-x-reverse mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">تعاونية بولعش</h3>
+                            <p class="text-sm text-accent">الطبيعة في أنقى صورها</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">نقدم أجود الزيوت والأعشاب الطبيعية المغربية منذ 2005</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">روابط سريعة</h4>
+                    <ul id="footer-links" class="space-y-2"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">فئات المنتجات</h4>
+                    <ul id="footer-categories" class="space-y-2"></ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">النشرة البريدية</h4>
+                    <p class="text-gray-300 mb-4">اشترك لتصلك آخر العروض والأخبار</p>
+                    <div class="flex">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="flex-grow px-4 py-2 rounded-r-lg text-dark focus:outline-none">
+                        <button class="bg-primary hover:bg-secondary px-4 py-2 rounded-l-lg transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 تعاونية بولعش. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="absolute left-0 top-0 h-full w-full md:w-96 bg-white shadow-lg p-6 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-primary">سلة التسوق</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-dark">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="space-y-4"></div>
+            <div class="border-t pt-4 mt-6">
+                <button id="checkout-btn" class="w-full bg-primary hover:bg-secondary text-white py-3 rounded-lg font-bold transition duration-300">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Layer
+        const navigationItems = [
+            { "label": "الرئيسية", "href": "#home", "icon": "fas fa-home" },
+            { "label": "المنتجات", "href": "#products", "icon": "fas fa-shopping-bag" },
+            { "label": "الفئات", "href": "#categories", "icon": "fas fa-th-large" },
+            { "label": "عن التعاونية", "href": "#about", "icon": "fas fa-info-circle" },
+            { "label": "اتصل بنا", "href": "#contact", "icon": "fas fa-phone" }
+        ];
+
+        const featuredProducts = [
+            { id: 1, image: "prodouite/ghfdy.jpeg", name: "منتج 1", category: "منتوج", price: 120 },
+            { id: 2, image: "prodouite/hgfdfhgf.jpeg", name: "منتج 2", category: "منتوج", price: 120 },
+            { id: 3, image: "prodouite/jhgf.jpeg", name: "منتج 3", category: "منتوج", price: 120 },
+            { id: 4, image: "prodouite/jhgfdfgh.jpeg", name: "منتج 4", category: "منتوج", price: 120 },
+            { id: 5, image: "prodouite/jhgfdh.jpeg", name: "منتج 5", category: "منتوج", price: 120 },
+            { id: 6, image: "prodouite/logodfgf.jpeg", name: "منتج 6", category: "منتوج", price: 120 },
+            { id: 7, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.43 (1).jpeg", name: "منتج 7", category: "منتوج", price: 120 },
+            { id: 8, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.43 (2).jpeg", name: "منتج 8", category: "منتوج", price: 120 },
+            { id: 9, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.43.jpeg", name: "منتج 9", category: "منتوج", price: 120 },
+            { id: 10, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.44 (1).jpeg", name: "منتج 10", category: "منتوج", price: 120 },
+            { id: 11, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.44 (2).jpeg", name: "منتج 11", category: "منتوج", price: 120 },
+            { id: 12, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.44 (3).jpeg", name: "منتج 12", category: "منتوج", price: 120 },
+            { id: 13, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.44.jpeg", name: "منتج 13", category: "منتوج", price: 120 },
+            { id: 14, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.46 (1).jpeg", name: "منتج 14", category: "منتوج", price: 120 },
+            { id: 15, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.46 (2).jpeg", name: "منتج 15", category: "منتوج", price: 120 },
+            { id: 16, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.46.jpeg", name: "منتج 16", category: "منتوج", price: 120 },
+            { id: 17, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.47 (1).jpeg", name: "منتج 17", category: "منتوج", price: 120 },
+            { id: 18, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.47.jpeg", name: "منتج 18", category: "منتوج", price: 120 },
+            { id: 19, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.48.jpeg", name: "منتج 19", category: "منتوج", price: 120 },
+            { id: 20, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.49 (1).jpeg", name: "منتج 20", category: "منتوج", price: 120 },
+            { id: 21, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.49 (2).jpeg", name: "منتج 21", category: "منتوج", price: 120 },
+            { id: 22, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.49 (3).jpeg", name: "منتج 22", category: "منتوج", price: 120 },
+            { id: 23, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.49 (4).jpeg", name: "منتج 23", category: "منتوج", price: 120 },
+            { id: 24, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.49.jpeg", name: "منتج 24", category: "منتوج", price: 120 },
+            { id: 25, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.50 (1).jpeg", name: "منتج 25", category: "منتوج", price: 120 },
+            { id: 26, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.50 (2).jpeg", name: "منتج 26", category: "منتوج", price: 120 },
+            { id: 27, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.50.jpeg", name: "منتج 27", category: "منتوج", price: 120 },
+            { id: 28, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.51 (1).jpeg", name: "منتج 28", category: "منتوج", price: 120 },
+            { id: 29, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.51 (2).jpeg", name: "منتج 29", category: "منتوج", price: 120 },
+            { id: 30, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.51 (3).jpeg", name: "منتج 30", category: "منتوج", price: 120 },
+            { id: 31, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.51.jpeg", name: "منتج 31", category: "منتوج", price: 120 },
+            { id: 32, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.52 (1).jpeg", name: "منتج 32", category: "منتوج", price: 120 },
+            { id: 33, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.52.jpeg", name: "منتج 33", category: "منتوج", price: 120 },
+            { id: 34, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.53 (1).jpeg", name: "منتج 34", category: "منتوج", price: 120 },
+            { id: 35, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.53 (2).jpeg", name: "منتج 35", category: "منتوج", price: 120 },
+            { id: 36, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.53 (3).jpeg", name: "منتج 36", category: "منتوج", price: 120 },
+            { id: 37, image: "prodouite/WhatsApp Image 2026-05-09 at 14.04.53.jpeg", name: "منتج 37", category: "منتوج", price: 120 },
+            { id: 38, image: "prodouite/WhatsApp Image 2026-05-09 at 14.16.12.jpeg", name: "منتج 38", category: "منتوج", price: 120 },
+            { id: 39, image: "prodouite/WhatsApp Image 2026-05-09 at 14.16.13.jpeg", name: "منتج 39", category: "منتوج", price: 120 },
+            { id: 40, image: "prodouite/WhatsApp Image 2026-05-09 at 14.16.24.jpeg", name: "منتج 40", category: "منتوج", price: 120 },
+            { id: 41, image: "prodouite/WhatsApp Image 2026-05-09 at 14.16.26.jpeg", name: "منتج 41", category: "منتوج", price: 120 }
+        ];
+
+        const categories = [
+            { 
+                "name": "الزيوت الطبيعية", 
+                "description": "مجموعة متنوعة من الزيوت الطبيعية المستخلصة بعناية", 
+                "count": 12, 
+                "icon": "fas fa-oil-can",
+                "color": "bg-primary"
+            },
+            { 
+                "name": "الأعشاب الطبية", 
+                "description": "أعشاب طبية مجففة طبيعياً بجودة عالية", 
+                "count": 18, 
+                "icon": "fas fa-leaf",
+                "color": "bg-secondary"
+            },
+            { 
+                "name": "مستحضرات التجميل", 
+                "description": "منتجات تجميل طبيعية من زيوت وأعشاب", 
+                "count": 8, 
+                "icon": "fas fa-spa",
+                "color": "bg-accent"
+            }
+        ];
+
+        const benefits = [
+            { 
+                "title": "جودة عالية", 
+                "description": "منتجاتنا تخضع لمراقبة جودة صارمة لضمان النقاء والفعالية", 
+                "icon": "fas fa-award"
+            },
+            { 
+                "title": "أسعار مناسبة", 
+                "description": "نقدم منتجات عالية الجودة بأسعار تنافسية تناسب الجميع", 
+                "icon": "fas fa-tags"
+            },
+            { 
+                "title": "توصيل سريع", 
+                "description": "خدمة توصيل سريعة وآمنة لجميع أنحاء المغرب", 
+                "icon": "fas fa-shipping-fast"
+            },
+            { 
+                "title": "دعم المزارعين", 
+                "description": "نعمل مباشرة مع المزارعين المحليين لدعم الاقتصاد المحلي", 
+                "icon": "fas fa-hands-helping"
+            }
+        ];
+
+        const testimonials = [
+            { 
+                "name": "فاطمة الزهراء", 
+                "text": "زيت الأركان من تعاونية بولعش هو الأفضل! جودة ممتازة ورائحة طبيعية", 
+                "rating": 5,
+                "location": "مراكش"
+            },
+            { 
+                "name": "محمد أمين", 
+                "description": "الأعشاب طازجة ورائعة. أنصح الجميع بالتعامل معهم", 
+                "rating": 4,
+                "location": "الدار البيضاء"
+            },
+            { 
+                "name": "خديجة", 
+                "description": "خدمة توصيل سريعة ومنتجات أصلية. شكراً تعاونية بولعش", 
+                "rating": 5,
+                "location": "فاس"
+            }
+        ];
+
+        const footerLinks = [
+            { "label": "الشروط والأحكام", "href": "#terms" },
+            { "label": "سياسة الخصوصية", "href": "#privacy" },
+            { "label": "سياسة الإرجاع", "href": "#return" },
+            { "label": "الأسئلة الشائعة", "href": "#faq" }
+        ];
+
+        const footerCategories = [
+            { "label": "زيت الأركان", "href": "#argan" },
+            { "label": "زيت الزيتون", "href": "#olive" },
+            { "label": "الأعشاب الطبية", "href": "#herbs" },
+            { "label": "مستحضرات طبيعية", "href": "#cosmetics" }
+        ];
+
+        // Shopping Cart
+        let cart = [];
+        let cartTotal = 0;
+
+        // Reusable Render Functions
+        function renderNavItems(items) {
+            return items.map(item => 
+                `<li>
+                    <a href="${item.href}" class="flex items-center space-x-2 space-x-reverse text-gray-700 hover:text-primary font-medium transition duration-300">
+                        <i class="${item.icon}"></i>
+                        <span>${item.label}</span>
+                    </a>
+                </li>`
+            ).join("");
+        }
+
+        function renderProductCard(product) {
+            return `
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="منتوج" class="w-full h-48 object-cover hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-primary text-white text-xs px-3 py-1 rounded-full">${product.category}</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-dark mb-2">${product.name || 'منتج'}</h3>
+                        <p class="text-gray-600 text-sm mb-4">${product.category}</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-right">
+                                <button onclick="addToCart(${product.id})" class="bg-accent hover:bg-secondary text-dark hover:text-white px-4 py-2 rounded-lg font-medium transition duration-300">
+                                    <i class="fas fa-cart-plus ml-2"></i>إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCategoryCard(category) {
+            return `
+                <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition duration-300">
+                    <div class="${category.color} text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="${category.icon} text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-dark mb-2">${category.name}</h3>
+                    <p class="text-gray-600 mb-4">${category.description}</p>
+                    <span class="inline-block bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">${category.count} منتج</span>
+                </div>
+            `;
+        }
+
+        function renderBenefitItem(benefit) {
+            return `
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="${benefit.icon} text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-dark mb-3">${benefit.title}</h3>
+                    <p class="text-gray-600">${benefit.description}</p>
+                </div>
+            `;
+        }
+
+        function renderTestimonial(testimonial) {
+            const stars = '★'.repeat(testimonial.rating) + '☆'.repeat(5 - testimonial.rating);
+            return `
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-primary"></i>
+                        </div>
+                        <div class="mr-4">
+                            <h4 class="font-bold text-dark">${testimonial.name}</h4>
+                            <p class="text-gray-500 text-sm">${testimonial.location}</p>
+                        </div>
+                    </div>
+                    <div class="text-gold mb-3">${stars}</div>
+                    <p class="text-gray-700">"${testimonial.text || testimonial.description}"</p>
+                </div>
+            `;
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => 
+                `<li><a href="${item.href}" class="text-gray-300 hover:text-accent transition duration-300">${item.label}</a></li>`
+            ).join("");
+        }
+
+        function renderCartItem(item) {
+            const lineTotal = (item.price || 0) * item.quantity;
+            return `
+                <div class="flex items-center space-x-4 space-x-reverse border-b pb-4">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-dark">${item.name || 'منتج'}</h4>
+                        <p class="text-gray-600 text-sm">الكمية: ${item.quantity}</p>
+                    </div>
+                    <div class="text-right">
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 text-sm">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Page
+        function initializePage() {
+            // Navigation
+            document.getElementById('nav-list').innerHTML = renderNavItems(navigationItems);
+            document.getElementById('mobile-nav-list').innerHTML = renderNavItems(navigationItems);
+            
+            // Featured Products
+            document.getElementById('featured-products').innerHTML = 
+                featuredProducts.map(renderProductCard).join("");
+            
+            // Categories
+            document.getElementById('categories-grid').innerHTML = 
+                categories.map(renderCategoryCard).join("");
+            
+            // Benefits
+            document.getElementById('benefits-list').innerHTML = 
+                benefits.map(renderBenefitItem).join("");
+            
+            // Testimonials
+            document.getElementById('testimonials-slider').innerHTML = 
+                testimonials.map(renderTestimonial).join("");
+            
+            // Footer
+            document.getElementById('footer-links').innerHTML = renderFooterLinks(footerLinks);
+            document.getElementById('footer-categories').innerHTML = renderFooterLinks(footerCategories);
+            
+            // Event Listeners
+            setupEventListeners();
+        }
+
+        // Shopping Cart Functions
+        function addToCart(productId) {
+            const product = featuredProducts.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`تمت إضافة المنتج إلى السلة`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            
+            // Update cart modal (without prices)
+            const cartItemsContainer = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-gray-500 py-8">السلة فارغة</p>';
+                // subtotal from price * quantity
+                cartTotal = cart.reduce((sum, item) => sum + (item.price || 0) * item.quantity, 0);
+            } else {
+                cartItemsContainer.innerHTML = cart.map(renderCartItem).join("");
+                cartTotal = cart.reduce((sum, item) => sum + (item.price || 0) * item.quantity, 0);
+            }
+        }
+
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 left-4 bg-primary text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-bounce';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Event Listeners Setup
+        function setupEventListeners() {
+            // Mobile menu toggle
+            document.getElementById('menu-toggle').addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            // Cart modal
+            document.getElementById('cart-btn').addEventListener('click', function() {
+                document.getElementById('cart-modal').classList.remove('hidden');
+            });
+
+            document.getElementById('close-cart').addEventListener('click', function() {
+                document.getElementById('cart-modal').classList.add('hidden');
+            });
+
+            // Close cart modal when clicking outside
+            document.getElementById('cart-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            // Hero buttons
+            document.getElementById('shop-btn').addEventListener('click', function() {
+                document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('about-btn').addEventListener('click', function() {
+                document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Checkout button
+            document.getElementById('checkout-btn').addEventListener('click', function() {
+                const WHATSAPP_NUMBER = '212614781214'; // بدون + وبدون مسافات
+                if (cart.length === 0) {
+                    alert('السلة فارغة. أضف منتجات قبل إتمام الشراء.');
+                    return;
+                }
+                
+                alert(`شكراً لشرائك! المجموع: ${cartTotal} درهم\nسيتم التواصل معك قريباً لتأكيد الطلب.`);
+                cart = [];
+                updateCart();
+                document.getElementById('cart-modal').classList.add('hidden');
+            });
+
+            // Contact form
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('شكراً لتواصلك معنا! سنرد عليك في أقرب وقت.');
+                this.reset();
+            });
+
+            // Smooth scrolling for navigation links (only for real section ids)
+            document.addEventListener('click', function(e) {
+                const anchor = e.target.closest('a[href^="#"]');
+                if (!anchor) return;
+
+                const targetId = anchor.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+                if (!/^#[A-Za-z0-9_-]+$/.test(targetId)) return;
+
+                const targetElement = document.querySelector(targetId);
+                if (!targetElement) return;
+
+                e.preventDefault();
+
+                const headerOffset = document.querySelector('header')?.offsetHeight ?? 0;
+                const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+
+                window.scrollTo({
+                    top: elementPosition - headerOffset - 8,
+                    behavior: 'smooth'
+                });
+
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+
+            // Newsletter subscription (footer only)
+            const newsletterInput = document.querySelector('footer input[type="email"]');
+            const newsletterBtn = document.querySelector('footer button');
+
+            if (newsletterInput && newsletterBtn) {
+                newsletterBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (newsletterInput.value) {
+                        alert('شكراً لاشتراكك في نشرتنا البريدية!');
+                        newsletterInput.value = '';
+                    }
+                });
+            }
+        }
+
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
